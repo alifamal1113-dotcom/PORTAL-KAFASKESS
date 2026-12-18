@@ -363,6 +363,157 @@
         display: none;
       }
     }
+  
+    .edit-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .edit-btn, .reset-btn {
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .edit-btn {
+      background: var(--gold);
+      color: var(--blue-dark);
+    }
+
+    .edit-btn.active {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #ffffff;
+    }
+
+    .reset-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    body.edit-mode [data-edit] {
+      outline: 2px dashed var(--gold);
+      outline-offset: 3px;
+      border-radius: 6px;
+      cursor: text;
+    }
+
+    .edit-note {
+      display: none;
+      background: #fff8db;
+      border: 1px solid var(--gold);
+      color: var(--blue-dark);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    body.edit-mode .edit-note {
+      display: block;
+    }
+
+  
+    .lock-btn {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .auth-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 45, 92, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2000;
+    }
+
+    .auth-modal.open {
+      display: flex;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 360px;
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+    }
+
+    .auth-head {
+      background: var(--blue-dark);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-bottom: 3px solid var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .auth-close {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 1.3rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .auth-body {
+      padding: 16px;
+    }
+
+    .auth-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .auth-input:focus {
+      border-color: var(--blue-main);
+    }
+
+    .auth-err {
+      color: #b42318;
+      font-size: 0.78rem;
+      min-height: 18px;
+      margin-bottom: 8px;
+    }
+
+    .auth-submit {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue-main), var(--blue-dark));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
   </style>
 </head>
 <body>
@@ -382,17 +533,17 @@
           </div>
         </div>
 
-        <div class="jawi-title">کافا سکوله کبڠساءن سوڠاي سوي</div>
-        <div class="school-title">KAFA SEKOLAH KEBANGSAAN SUNGAI SOI</div>
+        <div class="jawi-title" data-edit="jawi_title">کافا سکوله کبڠساءن سوڠاي سوي</div>
+        <div class="school-title" data-edit="school_title">KAFA SEKOLAH KEBANGSAAN SUNGAI SOI</div>
         <div class="divider">★</div>
-        <p class="address">25150 KUANTAN, PAHANG DARUL MAKMUR</p>
+        <p class="address" data-edit="address">25150 KUANTAN, PAHANG DARUL MAKMUR</p>
 
         <div class="badges">
-          <span class="badge">KOD SEKOLAH: CBA4104</span>
-          <span class="badge">KOD PUSAT UPKK: C04075</span>
+          <span class="badge" data-edit="badge_kod">KOD SEKOLAH: CBA4104</span>
+          <span class="badge" data-edit="badge_upkk">KOD PUSAT UPKK: C04075</span>
         </div>
 
-        <div class="pill-title">PORTAL RASMI DIGITAL KAFA SKeSS</div>
+        <div class="pill-title" data-edit="pill_title">PORTAL RASMI DIGITAL KAFA SKeSS</div>
       </div>
 
       <div class="logo-wrap header-logo-right">
@@ -405,16 +556,23 @@
     <!-- Panel Menu 3 Sistem -->
     <div class="portal-panel">
       <div class="section-bar">
-        <span>PILIHAN SISTEM BERSEPADU</span>
-        <span>3 SISTEM</span>
+        <span data-edit="section_menu">PILIHAN SISTEM BERSEPADU</span>
+        <div class="edit-toolbar" id="editToolbar" style="display:none;">
+          <button type="button" class="edit-btn" id="editToggleBtn" onclick="toggleEditMode()">✎ Edit Muka Depan</button>
+          <button type="button" class="reset-btn" id="resetEditBtn" onclick="resetEdits()" style="display:none;">↺ Reset</button>
+          <button type="button" class="lock-btn" onclick="lockSpecialAccess()">🔒 Kunci</button>
+        </div>
       </div>
 
       <section class="portal-body">
+                <div class="edit-note">
+          Mod Edit Aktif: Klik mana-mana teks atau tajuk butang untuk ubah. Perubahan disimpan automatik pada pelayar ini.
+        </div>
         <div class="menu-grid">
           <a class="menu-btn" href="https://sistem-semakanyuran-kafaskess.asdigitalhub87.workers.dev/" target="_blank" rel="noopener">
             <div class="icon-box">💳</div>
             <div class="btn-text">
-              <strong>SISTEM SEMAKAN YURAN</strong>
+              <strong data-edit="btn_yuran">SEMAKAN YURAN</strong>
             </div>
             <span class="arrow">›</span>
           </a>
@@ -422,7 +580,7 @@
           <a class="menu-btn" href="https://kehadiran-kafaskess.asdigitalhub87.workers.dev/" target="_blank" rel="noopener">
             <div class="icon-box">📋</div>
             <div class="btn-text">
-              <strong>KEHADIRAN GURU &amp; MURID</strong>
+              <strong data-edit="btn_kehadiran">KEHADIRAN GURU &amp; MURID</strong>
             </div>
             <span class="arrow">›</span>
           </a>
@@ -430,7 +588,7 @@
           <a class="menu-btn" href="https://kafaskess-semakankeputusanexam.asdigitalhub87.workers.dev/" target="_blank" rel="noopener">
             <div class="icon-box">🎓</div>
             <div class="btn-text">
-              <strong>SISTEM SEMAKAN EXAM</strong>
+              <strong data-edit="btn_exam">SEMAKAN EXAM</strong>
             </div>
             <span class="arrow">›</span>
           </a>
@@ -441,102 +599,102 @@
     <!-- Panel Latar Belakang & Maklumat Rasmi Sekolah -->
     <div class="portal-panel">
       <div class="section-bar">
-        <span>LATAR BELAKANG &amp; MAKLUMAT RASMI SEKOLAH</span>
-        <span>SESI 2027</span>
+        <span data-edit="section_info">LATAR BELAKANG &amp; MAKLUMAT RASMI SEKOLAH</span>
+        <span data-edit="session_year">SESI 2027</span>
       </div>
 
       <section class="portal-body">
-        <div class="info-section-title">1. MAKLUMAT RASMI KAFA SK SUNGAI SOI</div>
+        <div class="info-section-title" data-edit="info_title_1">1. MAKLUMAT RASMI KAFA SK SUNGAI SOI</div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>PERKARA</th>
-                <th>MAKLUMAT</th>
+                <th data-edit="th_perkara">PERKARA</th>
+                <th data-edit="th_maklumat">MAKLUMAT</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="label-col">Kod KAFA JAKIM</td>
-                <td class="val-col">CBA 4104</td>
+                <td class="label-col" data-edit="lbl_0">Kod KAFA JAKIM</td>
+                <td class="val-col" data-edit="tbl_0">CBA 4104</td>
               </tr>
               <tr>
-                <td class="label-col">Status Pendaftaran</td>
-                <td class="val-col">BERDAFTAR</td>
+                <td class="label-col" data-edit="lbl_1">Status Pendaftaran</td>
+                <td class="val-col" data-edit="tbl_1">BERDAFTAR</td>
               </tr>
               <tr>
-                <td class="label-col">Tarikh Diluluskan Pendaftaran</td>
-                <td class="val-col">23/09/2014</td>
+                <td class="label-col" data-edit="lbl_2">Tarikh Diluluskan Pendaftaran</td>
+                <td class="val-col" data-edit="tbl_2">23/09/2014</td>
               </tr>
               <tr>
-                <td class="label-col">Status KAFA</td>
-                <td class="val-col">KAFA</td>
+                <td class="label-col" data-edit="lbl_3">Status KAFA</td>
+                <td class="val-col" data-edit="tbl_3">KAFA</td>
               </tr>
               <tr>
-                <td class="label-col">Nama Lokasi</td>
-                <td class="val-col">SEK KEB SG SOI</td>
+                <td class="label-col" data-edit="lbl_4">Nama Lokasi</td>
+                <td class="val-col" data-edit="tbl_4">SEK KEB SG SOI</td>
               </tr>
               <tr>
-                <td class="label-col">Alamat</td>
-                <td class="val-col">SEK KEB SG SOI, 25150 KUANTAN</td>
+                <td class="label-col" data-edit="lbl_5">Alamat</td>
+                <td class="val-col" data-edit="tbl_5">SEK KEB SG SOI, 25150 KUANTAN</td>
               </tr>
               <tr>
-                <td class="label-col">Kawasan Parlimen</td>
-                <td class="val-col">KUANTAN</td>
+                <td class="label-col" data-edit="lbl_6">Kawasan Parlimen</td>
+                <td class="val-col" data-edit="tbl_6">KUANTAN</td>
               </tr>
               <tr>
-                <td class="label-col">Kawasan DUN</td>
-                <td class="val-col">TANJUNG LUMPUR</td>
+                <td class="label-col" data-edit="lbl_7">Kawasan DUN</td>
+                <td class="val-col" data-edit="tbl_7">TANJUNG LUMPUR</td>
               </tr>
               <tr>
-                <td class="label-col">Nama Guru Besar</td>
-                <td class="val-col">ABDULLAH PANI BIN ABDUL LATIFF</td>
+                <td class="label-col" data-edit="lbl_8">Nama Guru Besar</td>
+                <td class="val-col" data-edit="tbl_8">ABDULLAH PANI BIN ABDUL LATIFF</td>
               </tr>
               <tr>
-                <td class="label-col">No. Telefon</td>
-                <td class="val-col">09-5342261</td>
+                <td class="label-col" data-edit="lbl_9">No. Telefon</td>
+                <td class="val-col" data-edit="tbl_9">09-5342261</td>
               </tr>
               <tr>
-                <td class="label-col">Alamat E-mel</td>
-                <td class="val-col">kafasksgsoi2024@gmail.com</td>
+                <td class="label-col" data-edit="lbl_10">Alamat E-mel</td>
+                <td class="val-col" data-edit="tbl_10">kafasksgsoi2024@gmail.com</td>
               </tr>
               <tr>
-                <td class="label-col">Jenis Premis</td>
-                <td class="val-col">SEKOLAH KEBANGSAAN (SK)</td>
+                <td class="label-col" data-edit="lbl_11">Jenis Premis</td>
+                <td class="val-col" data-edit="tbl_11">SEKOLAH KEBANGSAAN (SK)</td>
               </tr>
               <tr>
-                <td class="label-col">Sesi Pembelajaran</td>
-                <td class="val-col">PAGI DAN PETANG</td>
+                <td class="label-col" data-edit="lbl_12">Sesi Pembelajaran</td>
+                <td class="val-col" data-edit="tbl_12">PAGI DAN PETANG</td>
               </tr>
               <tr>
-                <td class="label-col">Kekerapan Kelas</td>
-                <td class="val-col">3 KALI SEMINGGU</td>
+                <td class="label-col" data-edit="lbl_13">Kekerapan Kelas</td>
+                <td class="val-col" data-edit="tbl_13">3 KALI SEMINGGU</td>
               </tr>
               <tr>
-                <td class="label-col">Pusat Peperiksaan / Kod UPKK</td>
-                <td class="val-col">C04075</td>
+                <td class="label-col" data-edit="lbl_14">Pusat Peperiksaan / Kod UPKK</td>
+                <td class="val-col" data-edit="tbl_14">C04075</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <div class="info-section-title">2. MAKLUMAT KELAS &amp; GURU KAFA SESI 2027</div>
+        <div class="info-section-title" data-edit="info_title_2">2. MAKLUMAT KELAS &amp; GURU KAFA SESI 2027</div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>PERKARA</th>
-                <th class="text-right">BILANGAN</th>
+                <th data-edit="th_perkara_2">PERKARA</th>
+                <th class="text-right" data-edit="th_bilangan">BILANGAN</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="label-col">Jumlah Kelas</td>
-                <td class="val-col text-right">15 Kelas</td>
+                <td class="label-col" data-edit="lbl_15">Jumlah Kelas</td>
+                <td class="val-col text-right" data-edit="tbl_15">15 Kelas</td>
               </tr>
               <tr>
-                <td class="label-col">Guru</td>
-                <td class="val-col text-right">11 Orang Guru KAFA</td>
+                <td class="label-col" data-edit="lbl_16">Guru</td>
+                <td class="val-col text-right" data-edit="tbl_16">11 Orang Guru KAFA</td>
               </tr>
             </tbody>
           </table>
@@ -545,6 +703,180 @@
     </div>
   </main>
 
-  <p class="footer">© 2027 KAFA SK Sungai Soi • Hab Digital</p>
+  <p class="footer" data-edit="footer">© 2027 KAFA SK Sungai Soi • Hab Digital</p>
+
+  <div id="specialAuthModal" class="auth-modal" role="dialog" aria-modal="true" aria-label="Akses Khas">
+    <div class="auth-card">
+      <div class="auth-head">
+        <span>Akses Khas</span>
+        <button type="button" class="auth-close" onclick="closeSpecialAuth()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="auth-body">
+        <input type="password" id="specialCodeInput" class="auth-input" placeholder="Kod akses khas..." onkeydown="if(event.key==='Enter') verifySpecialCode()" />
+        <div id="specialAuthErr" class="auth-err"></div>
+        <button type="button" class="auth-submit" onclick="verifySpecialCode()">Sahkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "kafa_portal_edits_v1";
+    const AUTH_SESSION_KEY = "kafa_special_unlocked";
+    const SPECIAL_CODE = "0707";
+    let isEditing = false;
+    let tapCount = 0;
+    let tapTimer = null;
+
+    function isSpecialUnlocked() {
+      return sessionStorage.getItem(AUTH_SESSION_KEY) === "1";
+    }
+
+    function syncToolbarVisibility() {
+      const toolbar = document.getElementById("editToolbar");
+      if (toolbar) {
+        toolbar.style.display = isSpecialUnlocked() ? "flex" : "none";
+      }
+      if (!isSpecialUnlocked() && isEditing) {
+        isEditing = false;
+        document.body.classList.remove("edit-mode");
+        document.querySelectorAll("[data-edit]").forEach((el) => {
+          el.setAttribute("contenteditable", "false");
+        });
+      }
+    }
+
+    function openSpecialAuth() {
+      const modal = document.getElementById("specialAuthModal");
+      const input = document.getElementById("specialCodeInput");
+      const err = document.getElementById("specialAuthErr");
+      err.textContent = "";
+      input.value = "";
+      modal.classList.add("open");
+      setTimeout(() => input.focus(), 80);
+    }
+
+    function closeSpecialAuth() {
+      document.getElementById("specialAuthModal").classList.remove("open");
+    }
+
+    function verifySpecialCode() {
+      const code = document.getElementById("specialCodeInput").value.trim();
+      const err = document.getElementById("specialAuthErr");
+      if (code === SPECIAL_CODE) {
+        sessionStorage.setItem(AUTH_SESSION_KEY, "1");
+        closeSpecialAuth();
+        syncToolbarVisibility();
+      } else {
+        err.textContent = "Kod tidak sah.";
+      }
+    }
+
+    function lockSpecialAccess() {
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      isEditing = false;
+      document.body.classList.remove("edit-mode");
+      document.querySelectorAll("[data-edit]").forEach((el) => {
+        el.setAttribute("contenteditable", "false");
+      });
+      const btn = document.getElementById("editToggleBtn");
+      const resetBtn = document.getElementById("resetEditBtn");
+      if (btn) {
+        btn.textContent = "✎ Edit Muka Depan";
+        btn.classList.remove("active");
+      }
+      if (resetBtn) resetBtn.style.display = "none";
+      syncToolbarVisibility();
+    }
+
+    function loadEdits() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        document.querySelectorAll("[data-edit]").forEach((el) => {
+          const key = el.getAttribute("data-edit");
+          if (Object.prototype.hasOwnProperty.call(saved, key)) {
+            el.textContent = saved[key];
+          }
+        });
+      } catch (e) {}
+    }
+
+    function saveEdits() {
+      const data = {};
+      document.querySelectorAll("[data-edit]").forEach((el) => {
+        data[el.getAttribute("data-edit")] = el.textContent.trim();
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function toggleEditMode() {
+      if (!isSpecialUnlocked()) {
+        openSpecialAuth();
+        return;
+      }
+      isEditing = !isEditing;
+      document.body.classList.toggle("edit-mode", isEditing);
+
+      const btn = document.getElementById("editToggleBtn");
+      const resetBtn = document.getElementById("resetEditBtn");
+
+      document.querySelectorAll("[data-edit]").forEach((el) => {
+        el.setAttribute("contenteditable", isEditing ? "true" : "false");
+      });
+
+      if (isEditing) {
+        btn.textContent = "✓ Simpan & Selesai";
+        btn.classList.add("active");
+        resetBtn.style.display = "inline-block";
+      } else {
+        saveEdits();
+        btn.textContent = "✎ Edit Muka Depan";
+        btn.classList.remove("active");
+      }
+    }
+
+    function resetEdits() {
+      if (!isSpecialUnlocked()) return;
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "e") {
+        e.preventDefault();
+        openSpecialAuth();
+      }
+    });
+
+    // Ketuk 5 kali pada footer untuk akses khas pada telefon/tablet
+    document.querySelector(".footer").addEventListener("click", () => {
+      tapCount += 1;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { tapCount = 0; }, 1400);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        openSpecialAuth();
+      }
+    });
+
+    document.getElementById("specialAuthModal").addEventListener("click", (e) => {
+      if (e.target === e.currentTarget) closeSpecialAuth();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!isEditing) return;
+      const link = e.target.closest("a.menu-btn");
+      if (link) e.preventDefault();
+    });
+
+    document.addEventListener("input", (e) => {
+      if (!isEditing || !isSpecialUnlocked()) return;
+      if (e.target.closest("[data-edit]")) {
+        saveEdits();
+      }
+    });
+
+    loadEdits();
+    syncToolbarVisibility();
+  </script>
 </body>
 </html>
