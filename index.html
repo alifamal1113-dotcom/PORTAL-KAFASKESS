@@ -15,8 +15,7 @@
       --bg: #edf2f8;
       --text: #10243e;
       --muted: #4c627d;
-      --danger: #b42318;
-      --success: #067647;
+      --border: #d5e0ee;
     }
 
     * {
@@ -39,7 +38,7 @@
       width: 100%;
       background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-main) 55%, var(--blue-light) 100%);
       color: #ffffff;
-      padding: 20px 16px 22px;
+      padding: 22px 18px 24px;
       border-bottom: 5px solid var(--gold);
       box-shadow: 0 6px 20px rgba(11, 45, 92, 0.22);
     }
@@ -50,18 +49,19 @@
       display: grid;
       grid-template-columns: auto 1fr auto;
       align-items: center;
-      gap: 18px;
+      gap: 22px;
       text-align: center;
     }
 
+    /* Logo dibesarkan dan selaras */
     .logo-wrap {
-      width: 78px;
-      height: 78px;
-      border-radius: 14px;
+      width: 108px;
+      height: 108px;
+      border-radius: 18px;
       background: #ffffff;
-      padding: 5px;
-      border: 2.5px solid var(--gold);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      padding: 6px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -82,7 +82,7 @@
     }
 
     .jawi-title {
-      font-size: clamp(1.35rem, 3.2vw, 2.05rem);
+      font-size: clamp(1.45rem, 3.4vw, 2.2rem);
       font-weight: 700;
       color: var(--gold-soft);
       direction: rtl;
@@ -91,7 +91,7 @@
     }
 
     .school-title {
-      font-size: clamp(0.95rem, 2.1vw, 1.35rem);
+      font-size: clamp(1rem, 2.2vw, 1.4rem);
       font-weight: 800;
       letter-spacing: 0.5px;
       margin-bottom: 6px;
@@ -118,7 +118,7 @@
     }
 
     .address {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: #e6eef8;
       margin-bottom: 10px;
       font-weight: 500;
@@ -136,7 +136,7 @@
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.35);
       color: #ffffff;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 600;
       padding: 4px 12px;
       border-radius: 999px;
@@ -161,6 +161,9 @@
       margin: 24px auto 28px;
       padding: 0 16px;
       flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
     }
 
     .portal-panel {
@@ -168,7 +171,7 @@
       border-radius: 18px;
       overflow: hidden;
       box-shadow: 0 12px 32px rgba(11, 45, 92, 0.1);
-      border: 1px solid #d5e0ee;
+      border: 1px solid var(--border);
     }
 
     .section-bar {
@@ -187,22 +190,23 @@
       padding: 22px 20px 24px;
     }
 
+    /* Susunan 3 butang sebaris & tersusun */
     .menu-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 16px;
     }
 
     .menu-btn {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       width: 100%;
       text-decoration: none;
       background: #f6f9fd;
       border: 1.5px solid #d5e2f2;
       border-radius: 14px;
-      padding: 20px 18px;
+      padding: 20px 16px;
       text-align: left;
       cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
@@ -216,33 +220,24 @@
       background: #ffffff;
     }
 
-    .menu-btn.admin-btn {
-      background: #fffbeb;
-      border-color: #f4c430;
-    }
-
     .icon-box {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 14px;
       background: linear-gradient(135deg, var(--blue-main), var(--blue-dark));
       color: var(--gold-soft);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       flex-shrink: 0;
-    }
-
-    .icon-box.gold {
-      background: linear-gradient(135deg, #d97706, #b45309);
-      color: #ffffff;
     }
 
     .btn-text strong {
       display: block;
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: var(--blue-dark);
+      line-height: 1.3;
     }
 
     .arrow {
@@ -252,6 +247,70 @@
       font-size: 1.35rem;
     }
 
+    /* Jadual Maklumat Rasmi & Kelas/Guru */
+    .info-section-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 12px;
+      padding-left: 10px;
+      border-left: 4px solid var(--gold);
+      letter-spacing: 0.2px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 22px;
+    }
+
+    .table-wrap:last-child {
+      margin-bottom: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    thead th {
+      background: linear-gradient(90deg, var(--blue-dark), var(--blue-main));
+      color: #ffffff;
+      text-align: left;
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.3px;
+    }
+
+    tbody td {
+      padding: 10px 14px;
+      border-top: 1px solid #e6edf5;
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: #f8fbff;
+    }
+
+    tbody td.label-col {
+      font-weight: 600;
+      color: #1f3552;
+      width: 42%;
+    }
+
+    tbody td.val-col {
+      color: #0b223d;
+      font-weight: 500;
+    }
+
+    .text-right {
+      text-align: right;
+    }
+
     .footer {
       text-align: center;
       padding: 16px;
@@ -259,143 +318,14 @@
       color: #6b7f96;
     }
 
-    /* Modal kata laluan */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(11, 45, 92, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1000;
+    /* Responsif Telefon & Tablet */
+    @media (max-width: 860px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
     }
 
-    .modal-overlay.active {
-      display: flex;
-    }
-
-    .modal-box {
-      width: 100%;
-      max-width: 400px;
-      background: #ffffff;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.3);
-      border: 1px solid #d5e0ee;
-    }
-
-    .modal-head {
-      background: var(--blue-dark);
-      color: #ffffff;
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 3px solid var(--gold);
-    }
-
-    .modal-head h2 {
-      font-size: 0.98rem;
-      font-weight: 700;
-    }
-
-    .close-btn {
-      background: transparent;
-      border: none;
-      color: #ffffff;
-      font-size: 1.35rem;
-      cursor: pointer;
-      line-height: 1;
-    }
-
-    .modal-body {
-      padding: 18px 16px;
-    }
-
-    .modal-desc {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-      line-height: 1.45;
-    }
-
-    .input-group {
-      margin-bottom: 12px;
-    }
-
-    .input-group label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--blue-dark);
-      margin-bottom: 6px;
-    }
-
-    .input-group input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      outline: none;
-    }
-
-    .input-group input:focus {
-      border-color: var(--blue-main);
-    }
-
-    .status-msg {
-      font-size: 0.8rem;
-      margin-bottom: 10px;
-      min-height: 18px;
-    }
-
-    .status-msg.error {
-      color: var(--danger);
-    }
-
-    .status-msg.success {
-      color: var(--success);
-    }
-
-    .submit-btn {
-      width: 100%;
-      padding: 11px;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--blue-main), var(--blue-dark));
-      color: #ffffff;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .submit-btn:hover {
-      opacity: 0.95;
-    }
-
-    .unlocked-panel {
-      display: none;
-      margin-top: 16px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #ecfdf3;
-      border: 1px solid #abefc6;
-      font-size: 0.84rem;
-      color: #065f46;
-      line-height: 1.5;
-    }
-
-    .unlocked-panel.show {
-      display: block;
-    }
-
-    .unlocked-panel strong {
-      color: #022c22;
-    }
-
-    /* Responsif Telefon */
     @media (max-width: 720px) {
       .header-inner {
         grid-template-columns: 1fr;
@@ -403,14 +333,15 @@
       }
 
       .logo-wrap {
-        width: 66px;
-        height: 66px;
+        width: 88px;
+        height: 88px;
       }
 
       .logo-row-mobile {
         display: flex;
         justify-content: center;
-        gap: 16px;
+        gap: 18px;
+        margin-bottom: 4px;
       }
 
       .header-logo-left,
@@ -418,13 +349,12 @@
         display: none;
       }
 
-      .menu-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-
       .menu-btn {
         padding: 16px 14px;
+      }
+
+      tbody td.label-col {
+        width: 46%;
       }
     }
 
@@ -459,7 +389,7 @@
 
         <div class="badges">
           <span class="badge">KOD SEKOLAH: CBA4104</span>
-          <span class="badge">KOD PUSAT UPKK: C04075</span>
+          <span class="badge">KOD PUSAT UPKK: YA/C04075</span>
         </div>
 
         <div class="pill-title">PORTAL RASMI DIGITAL KAFA SKeSS</div>
@@ -472,6 +402,7 @@
   </header>
 
   <main class="main-container">
+    <!-- Panel Menu 3 Sistem -->
     <div class="portal-panel">
       <div class="section-bar">
         <span>PILIHAN SISTEM BERSEPADU</span>
@@ -503,89 +434,117 @@
             </div>
             <span class="arrow">›</span>
           </a>
+        </div>
+      </section>
+    </div>
 
-          <button type="button" class="menu-btn admin-btn" onclick="openModal()">
-            <div class="icon-box gold">🔐</div>
-            <div class="btn-text">
-              <strong>Mod Guru / Akses Khas</strong>
-            </div>
-            <span class="arrow">›</span>
-          </button>
+    <!-- Panel Latar Belakang & Maklumat Rasmi Sekolah -->
+    <div class="portal-panel">
+      <div class="section-bar">
+        <span>LATAR BELAKANG &amp; MAKLUMAT RASMI SEKOLAH</span>
+        <span>SESI 2027</span>
+      </div>
+
+      <section class="portal-body">
+        <div class="info-section-title">1. MAKLUMAT RASMI KAFA SK SUNGAI SOI</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>PERKARA</th>
+                <th>MAKLUMAT</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="label-col">Kod KAFA JAKIM</td>
+                <td class="val-col">CBA 4104</td>
+              </tr>
+              <tr>
+                <td class="label-col">Status Pendaftaran</td>
+                <td class="val-col">BERDAFTAR</td>
+              </tr>
+              <tr>
+                <td class="label-col">Tarikh Diluluskan Pendaftaran</td>
+                <td class="val-col">23/09/2014</td>
+              </tr>
+              <tr>
+                <td class="label-col">Status KAFA</td>
+                <td class="val-col">KAFA</td>
+              </tr>
+              <tr>
+                <td class="label-col">Nama Lokasi</td>
+                <td class="val-col">SEK KEB SG SOI</td>
+              </tr>
+              <tr>
+                <td class="label-col">Alamat</td>
+                <td class="val-col">SEK KEB SG SOI, 25150 KUANTAN</td>
+              </tr>
+              <tr>
+                <td class="label-col">Kawasan Parlimen</td>
+                <td class="val-col">KUANTAN</td>
+              </tr>
+              <tr>
+                <td class="label-col">Kawasan DUN</td>
+                <td class="val-col">TANJUNG LUMPUR</td>
+              </tr>
+              <tr>
+                <td class="label-col">Nama Guru Besar</td>
+                <td class="val-col">ABDULLAH PANI BIN ABDUL LATIFF</td>
+              </tr>
+              <tr>
+                <td class="label-col">No. Telefon</td>
+                <td class="val-col">09-5342261</td>
+              </tr>
+              <tr>
+                <td class="label-col">Alamat E-mel</td>
+                <td class="val-col">kafasksgsoi2024@gmail.com</td>
+              </tr>
+              <tr>
+                <td class="label-col">Jenis Premis</td>
+                <td class="val-col">SEKOLAH KEBANGSAAN (SK)</td>
+              </tr>
+              <tr>
+                <td class="label-col">Sesi Pembelajaran</td>
+                <td class="val-col">PAGI DAN PETANG</td>
+              </tr>
+              <tr>
+                <td class="label-col">Kekerapan Kelas</td>
+                <td class="val-col">3 KALI SEMINGGU</td>
+              </tr>
+              <tr>
+                <td class="label-col">Pusat Peperiksaan / Kod UPKK</td>
+                <td class="val-col">YA/C04075</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
-        <div id="unlockedInfo" class="unlocked-panel"></div>
+        <div class="info-section-title">2. MAKLUMAT KELAS &amp; GURU KAFA SESI 2027</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>PERKARA</th>
+                <th class="text-right">BILANGAN</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="label-col">Jumlah Kelas</td>
+                <td class="val-col text-right">15 Kelas</td>
+              </tr>
+              <tr>
+                <td class="label-col">Guru</td>
+                <td class="val-col text-right">11 Orang Guru KAFA</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
     </div>
   </main>
 
   <p class="footer">© 2027 KAFA SK Sungai Soi • Hab Digital</p>
-
-  <!-- Modal Log Masuk -->
-  <div id="authModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h2 id="modalTitle">Log Masuk Mod Guru</h2>
-        <button type="button" class="close-btn" onclick="closeModal()" aria-label="Tutup">&times;</button>
-      </div>
-      <div class="modal-body">
-        <p class="modal-desc">
-          Masukkan kata laluan guru atau kod akses khas untuk membuka panel kawalan portal.
-        </p>
-        <div class="input-group">
-          <label for="passInput">Kata Laluan / Kod Akses</label>
-          <input type="password" id="passInput" placeholder="Masukkan kata laluan..." onkeydown="if(event.key==='Enter') verifyAccess()" />
-        </div>
-        <div id="statusMsg" class="status-msg"></div>
-        <button type="button" class="submit-btn" onclick="verifyAccess()">Sahkan Akses</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const TEACHER_PASS = "Soi2003";
-    const SPECIAL_ACCESS = "0707";
-
-    function openModal() {
-      document.getElementById("authModal").classList.add("active");
-      document.getElementById("statusMsg").textContent = "";
-      document.getElementById("statusMsg").className = "status-msg";
-      const input = document.getElementById("passInput");
-      input.value = "";
-      setTimeout(() => input.focus(), 100);
-    }
-
-    function closeModal() {
-      document.getElementById("authModal").classList.remove("active");
-    }
-
-    function verifyAccess() {
-      const val = document.getElementById("passInput").value.trim();
-      const status = document.getElementById("statusMsg");
-      const panel = document.getElementById("unlockedInfo");
-
-      if (val === TEACHER_PASS) {
-        status.textContent = "Akses Mod Guru berjaya disahkan.";
-        status.className = "status-msg success";
-        sessionStorage.setItem("kafa_role", "guru");
-        panel.innerHTML = "<strong>Mod Guru Aktif:</strong> Anda telah log masuk sebagai guru. Kata laluan selaras: <code>Soi2003</code>.";
-        panel.classList.add("show");
-        setTimeout(closeModal, 700);
-      } else if (val === SPECIAL_ACCESS) {
-        status.textContent = "Akses Khas Pentadbir berjaya disahkan.";
-        status.className = "status-msg success";
-        sessionStorage.setItem("kafa_role", "khas");
-        panel.innerHTML = "<strong>Akses Khas Aktif:</strong> Mod pentadbir dibuka. Kod akses khas: <code>0707</code> | Kata laluan guru: <code>Soi2003</code>.";
-        panel.classList.add("show");
-        setTimeout(closeModal, 700);
-      } else {
-        status.textContent = "Kata laluan atau kod akses tidak sah.";
-        status.className = "status-msg error";
-      }
-    }
-
-    document.getElementById("authModal").addEventListener("click", function (e) {
-      if (e.target === this) closeModal();
-    });
-  </script>
 </body>
 </html>
